@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Brain Bazar 2.0</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Open+Sans&display=swap');
+    
+    body {
+      font-family: 'Open Sans', Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+      color: #333;
+      min-height: 50vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 10px;
+    }
+    .container {
+      max-width: 700px;
+      background: #fff7f0;
+      border-radius: 25px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      padding: 40px 30px;
+      box-sizing: border-box;
+    }
+    h1 {
+      text-align: center;
+      color: #ff6f61;
+      font-family: 'Comic Neue', cursive;
+      font-weight: 700;
+      font-size: 3em;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px #ffd5cd;
+    }
+    .topic {
+      background: #ffe5d0;
+      border-radius: 20px;
+      padding: 20px 25px;
+      margin-bottom: 24px;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(255, 111, 97, 0.3);
+      transition: background 0.3s ease;
+      position: relative;
+    }
+    .topic:hover {
+      background: #ffb59d;
+      box-shadow: 0 8px 24px rgba(255, 111, 97, 0.5);
+    }
+    .topic-title {
+      font-family: 'Comic Neue', cursive;
+      font-weight: 700;
+      font-size: 1.4em;
+      color: #a63e2a;
+      margin: 0;
+      user-select: none;
+    }
+    .tips {
+      display: none;
+      margin-top: 18px;
+      font-size: 1em;
+      line-height: 1.6;
+      color: #5a3e36;
+    }
+    .tips ul {
+      padding-left: 20px;
+      margin-top: 12px;
+    }
+    .tips ul li {
+      margin-bottom: 8px;
+    }
+    .img-tip {
+      display: block;
+      margin: 20px auto 0;
+      max-width: 95%;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(166, 58, 38, 0.4);
+      border: 3px solid #ff6f61;
+      max-height: 250px;
+      object-fit: cover;
+    }
+    /* Add a small arrow icon */
+    .topic-title::after {
+      font-size: 0.8em;
+      color: #a63e2a;
+      float: right;
+      transition: transform 0.3s ease;
+    }
+    .expanded .topic-title::after {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome To Brain Bazar 2.0</h1>
+    <div class="topic" onclick="toggleTips('tips1', this)">
+      <div class="topic-title">
+        This symbolizes hesitation, procrastination, or fear of change.
+        The locked door represents opportunities you're afraid to open.
+        <br /><br />
+        Shadow work: Guided visualizations or meditations where you "open the door" can help
+      </div>
+    </div>
+
+    <!-- Add more topics as needed -->
+  </div>
+
+  <script>
+    function toggleTips(tipsId, el) {
+      var tipsEl = document.getElementById(tipsId);
+      if (tipsEl.style.display === 'block') {
+        tipsEl.style.display = 'none';
+        el.classList.remove('expanded');
+      } else {
+        tipsEl.style.display = 'block';
+        el.classList.add('expanded');
+      }
+    }
+  </script>
+</body>
+</html>
